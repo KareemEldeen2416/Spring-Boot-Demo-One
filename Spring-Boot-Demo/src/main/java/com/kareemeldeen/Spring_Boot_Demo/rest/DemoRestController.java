@@ -1,6 +1,8 @@
 package com.kareemeldeen.Spring_Boot_Demo.rest;
 
 
+import com.kareemeldeen.Spring_Boot_Demo.engineers.Engineer;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +11,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/engineers")
 public class DemoRestController {
+
+    private Engineer engineer;
+
+    @Autowired
+    public DemoRestController(Engineer engineer) {
+        this.engineer = engineer;
+    }
 
     @Value("${engineer.name}")
     private String engineerName;
@@ -19,5 +28,10 @@ public class DemoRestController {
     @GetMapping("/info")
     public String info(){
         return "Enginner "+engineerName+" works at "+engineerDepartment;
+    }
+
+    @GetMapping("/software-engineer")
+    public String softwareEngineer(){
+        return this.engineer.getJob();
     }
 }
