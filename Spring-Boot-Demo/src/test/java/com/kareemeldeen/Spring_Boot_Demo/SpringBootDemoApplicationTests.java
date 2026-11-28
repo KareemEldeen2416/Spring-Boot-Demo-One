@@ -1,10 +1,10 @@
-package com.kareemeldeen.Spring_Boot_Demo_One;
+package com.kareemeldeen.Spring_Boot_Demo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class SpringBootDemoOneApplicationTests {
+class SpringBootDemoApplicationTests {
 
 	@Test
 	void contextLoads() {
