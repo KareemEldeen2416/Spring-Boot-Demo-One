@@ -3,6 +3,7 @@ package com.kareemeldeen.Spring_Boot_Demo.rest;
 
 import com.kareemeldeen.Spring_Boot_Demo.engineers.Engineer;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,8 +15,18 @@ public class DemoRestController {
 
     private Engineer engineer;
 
+    //-----Constructor Injection-----//
+    /*
     @Autowired
     public DemoRestController(Engineer engineer) {
+        this.engineer = engineer;
+    }
+    */
+
+
+    //-----Setter Injection-----//
+    @Autowired
+    public void setEngineer(@Qualifier("communicationEngineer") Engineer engineer) {
         this.engineer = engineer;
     }
 
@@ -30,8 +41,8 @@ public class DemoRestController {
         return "Enginner "+engineerName+" works at "+engineerDepartment;
     }
 
-    @GetMapping("/software-engineer")
-    public String softwareEngineer(){
+    @GetMapping("/electronic-engineer")
+    public String electronicEngineer(){
         return this.engineer.getJob();
     }
 }
