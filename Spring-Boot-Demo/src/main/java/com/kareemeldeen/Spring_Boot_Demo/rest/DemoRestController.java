@@ -26,7 +26,7 @@ public class DemoRestController {
 
     //-----Setter Injection-----//
     @Autowired
-    public void setEngineer(@Qualifier("communicationEngineer") Engineer engineer) {
+    public void setEngineer(@Qualifier("medicalEngineer") Engineer engineer) {
         this.engineer = engineer;
     }
 
