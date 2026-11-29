@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Primary
-@Lazy
+//@Lazy
 public class ControlEngineer implements Engineer{
 
 
